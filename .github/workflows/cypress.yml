@@ -7,9 +7,9 @@ jobs:
       image: cypress/browsers:node14.17.0-chrome88-ff89
       options: --user 1001
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - run: yarn ci:pull_paragraph
-      - uses: cypress-io/github-action@v2
+      - uses: cypress-io/github-action@f5bea478b80a774068179089247f13d60abc5010 # v2.11.8
         with:
           config: video=false
           browser: firefox
@@ -17,9 +17,9 @@ jobs:
   chrome:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - run: yarn ci:pull_paragraph
-      - uses: cypress-io/github-action@v2
+      - uses: cypress-io/github-action@f5bea478b80a774068179089247f13d60abc5010 # v2.11.8
         with:
           config: video=false
           browser: chrome
@@ -27,9 +27,9 @@ jobs:
   edge:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - run: yarn ci:pull_paragraph
-      - uses: cypress-io/github-action@v2
+      - uses: cypress-io/github-action@f5bea478b80a774068179089247f13d60abc5010 # v2.11.8
         with:
           config: video=false
           browser: edge

@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checkout to target branch
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
           fetch-depth: 0
 
       # Get package new version name
       - name: Get package info
         id: packageNew
-        uses: codex-team/action-nodejs-package-info@v1
+        uses: codex-team/action-nodejs-package-info@ff87ea62824a9084fdf0676ea83e2865de6249f1 # v1
 
       # Checkout to the base commit before merge
       - name: Checkout to the base commit before merge
@@ -29,11 +29,11 @@ jobs:
       # Get package old version name
       - name: Get package info
         id: packageOld
-        uses: codex-team/action-nodejs-package-info@v1
+        uses: codex-team/action-nodejs-package-info@ff87ea62824a9084fdf0676ea83e2865de6249f1 # v1
 
       # Stop workflow and do not bump version if it was changed already
       - name: Stop workflow and do not bump version if it was changed already
-        uses: actions/github-script@v3
+        uses: actions/github-script@ffc2c79a5b2490bd33e0a41c1de74b877714d736 # v3.2.0
         if: steps.packageOld.outputs.version != steps.packageNew.outputs.version
         with:
           script: |
@@ -44,10 +44,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checkout to target branch
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       # Setup node environment
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: 15
           registry-url: https://registry.npmjs.org/
@@ -59,11 +59,11 @@ jobs:
       # Get package new version name
       - name: Get package info
         id: package
-        uses: codex-team/action-nodejs-package-info@v1
+        uses: codex-team/action-nodejs-package-info@ff87ea62824a9084fdf0676ea83e2865de6249f1 # v1
 
       # Create pull request with changes
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v3
+        uses: peter-evans/create-pull-request@18f7dc018cc2cd597073088f7c7591b9d1c02672 # v3.14.0
         with:
           commit-message: Bump version
           committer: github-actions <action@github.com>

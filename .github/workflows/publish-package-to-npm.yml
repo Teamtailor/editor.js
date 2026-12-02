@@ -10,17 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checkout to target branch
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
           # Pull submodules
           submodules: 'recursive'
 
       - name: Get package info
         id: package
-        uses: codex-team/action-nodejs-package-info@v1
+        uses: codex-team/action-nodejs-package-info@ff87ea62824a9084fdf0676ea83e2865de6249f1 # v1
 
       # Setup node environment
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: 14.17.0
           registry-url: https://registry.npmjs.org/
@@ -48,14 +48,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checkout to target branch
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - name: Get package info
         id: package
-        uses: codex-team/action-nodejs-package-info@v1
+        uses: codex-team/action-nodejs-package-info@ff87ea62824a9084fdf0676ea83e2865de6249f1 # v1
 
       - name: Send a message
-        uses: codex-team/action-codexbot-notify@v1
+        uses: codex-team/action-codexbot-notify@4e0962ac7d14746bf4faaab11cd093153ea0f564 # v1
         with:
           webhook: ${{ secrets.CODEX_BOT_NOTIFY_EDITORJS_PUBLIC_CHAT }}
           message: '📦 [${{ steps.package.outputs.name }}](${{ steps.package.outputs.npmjs-link }}) ${{ steps.package.outputs.version }} was published'
